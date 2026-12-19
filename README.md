@@ -18,25 +18,39 @@ An AI-assisted, zero-dependency parametric 3D-printing workspace built around **
 
 ## Quick Start
 
-1. **Create your repository:** Click **Use this template** on GitHub (or copy this folder into a fresh Git repo) and clone it locally.
-2. **Validate your environment:**
-   ```bash
-   node .agents/skills/workspace-setup/scripts/check-env.mjs
-   ```
-   Or open the repo in your AI coding agent and say:
+1. **Create your repository:** Click **Use this template** on GitHub, clone it locally, and open the folder in your AI coding agent.
+2. **Run guided onboarding (`workspace-setup`):** Tell your agent:
    > *"Set up my 3D printing workspace"*
-   The [`workspace-setup`](.agents/skills/workspace-setup/SKILL.md) skill will check Node.js, Git/LFS, OpenSCAD (`--backend=Manifold` + `textmetrics()`), optional Bambu Studio, and your filament inventory, prompt you for custom paths, printer specs, and owned spools, save machine-local paths to gitignored `shared/local-config.json`, and configure `AGENTS.md` + `shared/profiles/*.json`.
-3. **Run the starter example (`swatch/`):**
-   ```bash
-   # Render preview & cross-section PNGs (updates swatch/exports/*.png)
-   node .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
 
-   # Export & verify a raw multi-color .3mf (OpenSCAD only)
-   node shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --out tmp/swatch-sample.3mf
+   The [`workspace-setup`](.agents/skills/workspace-setup/SKILL.md) skill inspects your machine (Node.js, Git/LFS, OpenSCAD Manifold/`textmetrics()`, optional Bambu Studio), guides any missing installs, asks for custom paths, printer specs, and your initial filament list, configures gitignored `shared/local-config.json`, `AGENTS.md`, `shared/profiles/*.json`, and `shared/my-filaments.json`, and runs an end-to-end smoke test on `swatch/`.
+3. **Design, print & maintain using skills:**
+   - **Maintain filaments (`filament-inventory`):**
+     > *"Add Bambu PLA Matte Charcoal to my filament inventory"* *(or attach a screenshot of your spools / AMS)*
+   - **Generate a verified swatch (`openscad-3mf-verify`):**
+     > *"Generate a verified swatch .3mf for my Black PLA spool"*
+   - **Design a new parametric model (`openscad-model-design`):**
+     > *"Design a support-free parametric organizer box with embedded magnets"*
+   - **Prepare a listing (`makerworld-release`):**
+     > *"Prepare this project for MakerWorld release"*
 
-   # Optional: assemble & slice 2-color .3mf via Bambu Studio CLI
-   node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black --out tmp/swatch-sliced.3mf
-   ```
+<details>
+<summary>Manual CLI commands (optional)</summary>
+
+```bash
+# Validate local toolchain & workspace config
+node .agents/skills/workspace-setup/scripts/check-env.mjs
+
+# Render preview & cross-section PNGs for swatch/
+node .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
+
+# Export & verify a raw multi-color .3mf (OpenSCAD only)
+node shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --out tmp/swatch-sample.3mf
+
+# Optional: assemble & slice 2-color .3mf via Bambu Studio CLI
+node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black --out tmp/swatch-sliced.3mf
+```
+
+</details>
 
 ---
 
