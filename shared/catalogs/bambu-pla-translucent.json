@@ -1,0 +1,82 @@
+[
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Blue",
+    "color_code": "13611",
+    "hex": "#0047BB"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Cherry Pink",
+    "color_code": "13211",
+    "hex": "#F5B6CD"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Ice Blue",
+    "color_code": "13610",
+    "hex": "#B8CDE9"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Lavender",
+    "color_code": "13711",
+    "hex": "#B8ACD6"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Light Jade",
+    "color_code": "13510",
+    "hex": "#96D8AF"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Mellow Yellow",
+    "color_code": "13410",
+    "hex": "#F5DBAB"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Orange",
+    "color_code": "13301",
+    "hex": "#F74E02"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Purple",
+    "color_code": "13710",
+    "hex": "#8344B0"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Red",
+    "color_code": "13210",
+    "hex": "#B50011"
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Teal",
+    "color_code": "13612",
+    "hex": "#009FA1"
+  }
+]

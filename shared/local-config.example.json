@@ -1,0 +1,11 @@
+{
+  "openscadBin": "",
+  "bambuStudioBin": "",
+  "bambuProfilesRoot": "",
+  "printer": {
+    "name": "Bambu Lab A1",
+    "nozzleMm": 0.4,
+    "buildPlateMm": [256, 256, 256],
+    "multiColor": true
+  }
+}

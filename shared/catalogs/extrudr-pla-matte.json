@@ -1,0 +1,442 @@
+[
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Anthracite",
+    "color_code": null,
+    "hex": "#383E42"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "anthrazit",
+    "color_code": null,
+    "hex": "#606569"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Black",
+    "color_code": null,
+    "hex": "#000000"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Black",
+    "color_code": "9017",
+    "hex": "#29292A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "blue steel",
+    "color_code": null,
+    "hex": "#193153"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Brown",
+    "color_code": null,
+    "hex": "#70452A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Emerald Green",
+    "color_code": null,
+    "hex": "#368334"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Epic Purple",
+    "color_code": null,
+    "hex": "#482B7D"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "grey",
+    "color_code": null,
+    "hex": "#B7B3A8"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Hellfire Red",
+    "color_code": null,
+    "hex": "#FF2D21"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Light Blue",
+    "color_code": null,
+    "hex": "#3AABE4"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Metallic",
+    "color_code": null,
+    "hex": "#797B7A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Military Beige",
+    "color_code": null,
+    "hex": "#D0B084"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "military dark green",
+    "color_code": null,
+    "hex": "#27352A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Military Green",
+    "color_code": null,
+    "hex": "#50533C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "navy blue",
+    "color_code": null,
+    "hex": "#0000FF"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "neon orange",
+    "color_code": null,
+    "hex": "#FF4D06"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "neon yellow",
+    "color_code": null,
+    "hex": "#FFFF00"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 anthracite",
+    "color_code": "RAL 7016",
+    "hex": "#383E42"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 autumn yellow",
+    "color_code": "RAL 075 70 80",
+    "hex": "#E99700"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 black",
+    "color_code": "RAL 9017",
+    "hex": "#000000"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 Blue Steel",
+    "color_code": null,
+    "hex": "#193153"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 blue steel",
+    "color_code": "5013",
+    "hex": "#193153"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 brown",
+    "color_code": "RAL 8007",
+    "hex": "#70462B"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 emerald green",
+    "color_code": "6001",
+    "hex": "#366735"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 epic purple",
+    "color_code": "4007",
+    "hex": "#47243C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 grey",
+    "color_code": "RAL 7044",
+    "hex": "#B7B3A8"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 hellfire red",
+    "color_code": "3024",
+    "hex": "#FF2D21"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 light blue",
+    "color_code": "5012",
+    "hex": "#0089B6"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 metallic grey",
+    "color_code": "RAL 9023",
+    "hex": "#787B7A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 military beige",
+    "color_code": "1001",
+    "hex": "#D0B084"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 millitary dark green",
+    "color_code": "RAL 6009",
+    "hex": "#27352A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 military green",
+    "color_code": "RAL 6003",
+    "hex": "#50533C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 navy blue",
+    "color_code": "5003",
+    "hex": "#1F3855"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 neon orange",
+    "color_code": "2005",
+    "hex": "#FF4D08"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 neon pink",
+    "color_code": null,
+    "hex": "#FF10F0"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 neon yellow",
+    "color_code": "1026",
+    "hex": "#FFFF00"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 northern light grey",
+    "color_code": "RAL 260 70 05",
+    "hex": null
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 orange",
+    "color_code": "2009",
+    "hex": "#DE5308"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 signal green",
+    "color_code": "RAL 6037",
+    "hex": "#008B29"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 silver",
+    "color_code": "RAL 9006",
+    "hex": "#A1A1A0"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 turquoise",
+    "color_code": "5018",
+    "hex": "#048B8C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 vibrant red",
+    "color_code": "RAL 010 50 50",
+    "hex": "#C24C6A"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 violet",
+    "color_code": "4008",
+    "hex": "#844C82"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 white",
+    "color_code": "RAL 9003",
+    "hex": "#ECECE7"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "NX2 yellow",
+    "color_code": "RAL 1023",
+    "hex": "#F7B500"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Orange",
+    "color_code": null,
+    "hex": "#FD7126"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "PLA NX2 halite blue",
+    "color_code": "RAL 260 20 20",
+    "hex": null
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "purple",
+    "color_code": null,
+    "hex": "#844C82"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Signal Green",
+    "color_code": null,
+    "hex": "#00F47C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Silver",
+    "color_code": null,
+    "hex": "#A1A1A0"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "turquoise",
+    "color_code": null,
+    "hex": "#058B8C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Turquoise",
+    "color_code": null,
+    "hex": "#058B8C"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "White",
+    "color_code": null,
+    "hex": "#FFFFFF"
+  },
+  {
+    "brand": "Extrudr",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Yellow",
+    "color_code": null,
+    "hex": "#FBFF00"
+  }
+]

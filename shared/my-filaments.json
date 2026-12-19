@@ -1,0 +1,40 @@
+{
+  "updated": "YYYY-MM-DD",
+  "source": "Manual starter inventory — customize with your own spools",
+  "total_spools": 3,
+  "spools": [
+    {
+      "brand": "Bambu Lab",
+      "material": "PLA",
+      "type": "Basic",
+      "color": "Black",
+      "color_code": "10101",
+      "hex": "#000000",
+      "td": 0.6,
+      "spools": 1,
+      "remaining_g": 1000
+    },
+    {
+      "brand": "Bambu Lab",
+      "material": "PLA",
+      "type": "Basic",
+      "color": "Jade White",
+      "color_code": "10100",
+      "hex": "#FFFFFF",
+      "td": 5.0,
+      "spools": 1,
+      "remaining_g": 1000
+    },
+    {
+      "brand": "Bambu Lab",
+      "material": "PETG",
+      "type": "Basic",
+      "color": "Gray",
+      "color_code": null,
+      "hex": "#7F7E83",
+      "td": null,
+      "spools": 1,
+      "remaining_g": 1000
+    }
+  ]
+}

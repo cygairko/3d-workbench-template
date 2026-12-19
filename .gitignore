@@ -1,0 +1,23 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+
+# Machine-local tool paths & environment overrides (never commit)
+shared/local-config.json
+.env
+.env.local
+
+# Scratch & CLI artifacts
+tmp/
+scratch/
+datadir/
+result.json
+*.log
+
+# Do not track STL files; only track finalized .3mf exports inside exports/ (via Git LFS)
+*.stl
+*.3mf
+!**/exports/**/*.3mf

@@ -1,0 +1,309 @@
+[
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Anthrazit V2",
+    "color_code": null,
+    "hex": "#6A7476"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Apricot",
+    "color_code": null,
+    "hex": "#EAAA83"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Blue Pearl V2",
+    "color_code": null,
+    "hex": "#2E454C"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Bronze",
+    "color_code": null,
+    "hex": "#664C28"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "DAS FILAMENT Grün",
+    "color_code": null,
+    "hex": "#97D700"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Feuerrot",
+    "color_code": null,
+    "hex": "#BB1F11"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Gold V2",
+    "color_code": null,
+    "hex": "#8C6B29"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Grasgrün",
+    "color_code": null,
+    "hex": "#008B29"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Grau",
+    "color_code": null,
+    "hex": "#989EA1"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Grüngold",
+    "color_code": null,
+    "hex": "#494840"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Himmelblau",
+    "color_code": null,
+    "hex": "#3474AC"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Kastanienbraun",
+    "color_code": null,
+    "hex": "#5E2F26"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Kirschrot",
+    "color_code": null,
+    "hex": "#9B2321"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Königsblau",
+    "color_code": null,
+    "hex": "#2F4285"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Lavendel",
+    "color_code": null,
+    "hex": "#DECDE7"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Magenta",
+    "color_code": null,
+    "hex": "#8D1C3E"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Metallic Rot",
+    "color_code": null,
+    "hex": "#8F3C3C"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Natur",
+    "color_code": null,
+    "hex": "#FCFAF2"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Neonorange",
+    "color_code": null,
+    "hex": "#FF4D06"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Pfefferminze",
+    "color_code": null,
+    "hex": "#9DE7D7"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Reinorange",
+    "color_code": null,
+    "hex": "#E65300"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Royal Blue",
+    "color_code": null,
+    "hex": "#2F4285"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Schwarz",
+    "color_code": null,
+    "hex": "#060606"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Silber",
+    "color_code": null,
+    "hex": "#CCCCC8"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Sonnengelb",
+    "color_code": null,
+    "hex": "#F7C800"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Tannengrün",
+    "color_code": null,
+    "hex": "#024442"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Thermo-Rot",
+    "color_code": null,
+    "hex": [
+      "#FFF3ED",
+      "#FC0330"
+    ]
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Toms3D Infinity Blue",
+    "color_code": null,
+    "hex": "#0ABFE8"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Vanille",
+    "color_code": null,
+    "hex": "#F2F0A1"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Basic",
+    "color": "Weiß",
+    "color_code": null,
+    "hex": "#F4F4F4"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Fluorescent",
+    "color": "Glow-Grün",
+    "color_code": null,
+    "hex": "#FFFFE8"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Schwarz",
+    "color_code": null,
+    "hex": "#060606"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Matte",
+    "color": "Tonweiß",
+    "color_code": null,
+    "hex": "#E8E1D6"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Multicolor",
+    "color": "Galaxy",
+    "color_code": null,
+    "hex": [
+      "#203C7E",
+      "#83456E",
+      "#6F8B91"
+    ]
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Multicolor",
+    "color": "Polarlicht",
+    "color_code": null,
+    "hex": [
+      "#3EAEAC",
+      "#88E0F5",
+      "#0A4FA1"
+    ]
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Blue",
+    "color_code": null,
+    "hex": "#216691"
+  },
+  {
+    "brand": "Das Filament",
+    "material": "PLA",
+    "type": "Translucent",
+    "color": "Grün",
+    "color_code": null,
+    "hex": "#397A70"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "mode": "bambu-sliced",
+  "scad": "filament-swatch.scad",
+  "extends": "../shared/profiles/fine-text.json",
+  "parts": [
+    { "name": "Swatch_Base", "params": { "part_to_export": "base" } },
+    { "name": "Swatch_Accent", "params": { "part_to_export": "accent" } }
+  ],
+  "default_preset": "openscad-raw",
+  "presets": {
+    "openscad-raw": {
+      "mode": "openscad-3mf",
+      "parts": [
+        {
+          "name": "swatch-pla-basic-black-raw",
+          "output": "exports/swatch-pla-basic-black-raw.3mf",
+          "params": {
+            "part_to_export": "all",
+            "line_1": "PLA Basic",
+            "line_2": "Black",
+            "line_3": "#000000",
+            "logo": "spool"
+          }
+        }
+      ]
+    },
+    "pla-basic-black": {
+      "mode": "bambu-sliced",
+      "output": "exports/swatch-pla-basic-black.3mf",
+      "assembly_name": "Filament Swatch Card (PLA Basic Black)",
+      "colours": ["#000000", "#FFFFFF"],
+      "flush_preset": "dark_base_to_white_accent",
+      "params": {
+        "line_1": "PLA Basic",
+        "line_2": "Black",
+        "line_3": "#000000",
+        "logo": "spool"
+      },
+      "aux_pictures": [
+        "exports/cover-filament-swatch.png",
+        "exports/front-filament-swatch.png",
+        "exports/section-filament-swatch.png"
+      ]
+    },
+    "pla-basic-sunflower": {
+      "mode": "bambu-sliced",
+      "output": "swatch-pla-basic-sunflower.3mf",
+      "assembly_name": "Filament Swatch Card (PLA Basic Sunflower Yellow)",
+      "colours": ["#FEC600", "#000000"],
+      "flush_preset": "white_base_to_dark_accent",
+      "params": {
+        "line_1": "PLA Basic",
+        "line_2": "Sunflower Yellow",
+        "line_3": "#FEC600",
+        "logo": "spool"
+      }
+    }
+  }
+}

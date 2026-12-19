@@ -1,0 +1,41 @@
+{
+  "_template_note": "Default printer IDs target Bambu Lab A1 (0.4 mm). Run the workspace-setup skill to switch to your exact printer.",
+  "name": "0.4mm Nozzle — Fine Text / Multi-Color AMS Baseline",
+  "description": "Verified Bambu Studio overrides for crisp small lettering and thin features on a 0.4 mm nozzle.",
+  "printer_settings_id": "Bambu Lab A1 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL A1",
+  "filament_settings_id_default": "Bambu PLA Basic @BBL A1",
+  "process_overrides": {
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_generator": "arachne",
+    "min_bead_width": "75%",
+    "outer_wall_line_width": "0.38",
+    "top_surface_line_width": "0.36",
+    "outer_wall_speed": "30",
+    "top_surface_speed": "65",
+    "top_surface_pattern": "monotonicline",
+    "bottom_surface_pattern": "monotonic",
+    "precise_outer_wall": "1",
+    "elefant_foot_compensation": "0.15",
+    "seam_position": "back",
+    "enable_prime_tower": "1",
+    "prime_tower_width": "25",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5"
+  },
+  "project_shell_notes": {
+    "swatch": "Keep top_shell_layers and bottom_shell_layers at \"5\" so the 0.4–1.0 mm transparency steps remain 100% solid."
+  },
+  "filament_overrides": {
+    "filament_flow_ratio": ["0.98", "0.93"]
+  },
+  "filament_override_notes": {
+    "filament_flow_ratio": "Slot 1 (base) = 0.98, Slot 2 (fine accent text/logo) = 0.93 to reduce puffing on small strokes."
+  },
+  "flush_presets": {
+    "dark_base_to_white_accent": ["0", "600", "200", "0"],
+    "white_base_to_dark_accent": ["0", "200", "600", "0"],
+    "medium_to_white": ["0", "500", "180", "0"]
+  }
+}
