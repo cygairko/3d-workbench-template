@@ -10,12 +10,12 @@ description: >-
 # OpenSCAD Export, 3MF Verification & Bambu Studio CLI
 
 ## 0. Preferred Automated Build Entrypoint (`build-3mf.mjs`)
-Every project defines a `build.json` manifest extending `shared/profiles/*.json`. Use the unified zero-dependency Node.js script to export, assemble, patch, slice, and verify in one command:
+Every project defines a `build.json` manifest extending `shared/profiles/*.json`. Use the unified zero-dependency JS script (`bun` or `node >= 18`) to export, assemble, patch, slice, and verify in one command (substitute `node` if using Node.js):
 
 ```bash
-node shared/scripts/build-3mf.mjs <project>/build.json
-node shared/scripts/build-3mf.mjs <project>/build.json --list
-node shared/scripts/build-3mf.mjs <project>/build.json --preset <name> --set key=value --out <path>
+bun shared/scripts/build-3mf.mjs <project>/build.json
+bun shared/scripts/build-3mf.mjs <project>/build.json --list
+bun shared/scripts/build-3mf.mjs <project>/build.json --preset <name> --set key=value --out <path>
 ```
 
 Supports both `openscad-3mf` mode (raw watertight `.3mf` exports — requires only OpenSCAD) and `bambu-sliced` mode (full OpenSCAD → Bambu Studio CLI → patch → re-slice → verify pipeline — optional, for Bambu Lab printers). Tool paths are resolved automatically via [`shared/scripts/env.mjs`](../../../shared/scripts/env.mjs) (env vars → gitignored `shared/local-config.json` → OS auto-detection). Run the `workspace-setup` skill if a tool is missing.
@@ -32,7 +32,7 @@ Resolve the executable via `shared/local-config.json` / `OPENSCAD_BIN` / auto-de
 - Modern snapshots have `textmetrics()` built-in — **do NOT pass** `--enable=textmetrics` (rejected flag on newer builds).
 - Prefer a **UTF-8 JSON preset file** (`-p presets.json -P preset_name`) over `-D` string arguments (PowerShell strips inner quotes inside `-D` passed via `Start-Process`).
   - Gotcha: `-p/-P` only overrides parameters on the **top-level** `.scad` file, not files pulled in via `include <...>`.
-- Use Node.js (`fs.writeFileSync(..., 'utf8')`) to generate JSON presets (avoids UTF-8 BOM added by PowerShell `Set-Content -Encoding UTF8`).
+- Use **Bun / Node.js** (`fs.writeFileSync(..., 'utf8')`) to generate JSON presets (avoids UTF-8 BOM added by PowerShell `Set-Content -Encoding UTF8`).
 
 ### Export `.3mf` (or transient `.stl` in scratch/temp dirs)
 - **Workspace policy:** Never commit `.stl` files (`*.stl` is gitignored). Use `.stl` only temporarily when feeding Bambu Studio CLI `--assemble`.
@@ -55,10 +55,10 @@ openscad --backend=Manifold --imgsize=1200,800 --autocenter --viewall -o preview
 
 ## 2. Verify `.3mf` Topology & Colors
 
-Run the bundled pure Node.js verifier on every exported `.3mf`:
+Run the bundled zero-dependency JS verifier on every exported `.3mf` (substitute `node` if using Node.js):
 
 ```bash
-node .agents/skills/openscad-3mf-verify/scripts/verify-3mf.mjs path/to/model.3mf
+bun .agents/skills/openscad-3mf-verify/scripts/verify-3mf.mjs path/to/model.3mf
 ```
 
 Pass criteria (exit code `0`):
@@ -91,7 +91,7 @@ Copy the system profiles to a **space-free** temp directory and keep `"from": "s
 ### Critical CLI Gotchas
 1. Always pass `--outputdir <dir>` and a **bare filename** to `--export-3mf` (otherwise `result.json` leaks into the workspace root or export fails with `-13`).
 2. Passing filaments with **different `filament_colour` values** via `--load-filaments` can trigger a `0xC0000005` crash inside `Plater::get_min_flush_volumes()`. Always assemble with identical system filament JSONs first, then patch `Metadata/project_settings.config`.
-3. Never write JSON with PowerShell `Set-Content -Encoding UTF8` (adds a UTF-8 BOM that breaks Bambu Studio's JSON parser). Use **Node.js `fs.writeFileSync(..., 'utf8')`**.
+3. Never write JSON with PowerShell `Set-Content -Encoding UTF8` (adds a UTF-8 BOM that breaks Bambu Studio's JSON parser). Use **Bun / Node.js `fs.writeFileSync(..., 'utf8')`**.
 
 ### Step B — Patch `Metadata/project_settings.config` & `model_settings.config`
 - Start from the baseline overrides in `shared/profiles/fine-text.json` (adjust project-specific keys such as `top_shell_layers`/`bottom_shell_layers` and `flush_presets`).

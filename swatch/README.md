@@ -6,26 +6,26 @@ Prints flat at `Z = 0` with **zero supports** and only **2 multi-color layers** 
 
 ## Rebuild Commands
 
-From the repository root:
+From the repository root (replace `bun` with `node` if using Node.js `>= 18`):
 
 ```bash
 # Default OpenSCAD-only raw watertight .3mf (any slicer) -> swatch/exports/swatch-pla-basic-black-raw.3mf
-node shared/scripts/build-3mf.mjs swatch/build.json
+bun shared/scripts/build-3mf.mjs swatch/build.json
 
 # Sliced 2-color export via Bambu Studio CLI -> swatch/exports/swatch-pla-basic-black.3mf
-node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black
+bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black
 
 # Sunflower Yellow preset (local output, gitignored outside exports/)
-node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-sunflower
+bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-sunflower
 
 # Custom label / icon / reversed transparency strip (local output)
-node shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --set line_1="PETG Matte" --set line_2="Misty Blue" --set line_3="#688197" --set logo="nozzle" --set reverse_transparency=true --out tmp/custom-swatch.3mf
+bun shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --set line_1="PETG Matte" --set line_2="Misty Blue" --set line_3="#688197" --set logo="nozzle" --set reverse_transparency=true --out tmp/custom-swatch.3mf
 
 # List all presets
-node shared/scripts/build-3mf.mjs swatch/build.json --list
+bun shared/scripts/build-3mf.mjs swatch/build.json --list
 
 # Re-render multi-view preview and cross-section PNGs
-node .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
+bun .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
 ```
 
 ## Files

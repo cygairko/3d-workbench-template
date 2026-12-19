@@ -15,14 +15,16 @@ Interactive onboarding workflow that validates the user's machine, guides instal
 
 ## Step 1 — Run Environment Diagnostics
 
-Run the zero-dependency validator in JSON mode to inspect everything at once:
+First check whether **Bun** (`bun`) is installed; if not, fall back to **Node.js** (`node >= 18`) if already installed — do **not** require installing Bun when Node.js `>= 18` is already present. If neither runtime is installed, recommend installing **Bun** (`powershell -c "irm bun.sh/install.ps1 | iex"` or `winget install Oven-sh.Bun` on Windows; `curl -fsSL https://bun.sh/install | bash` or `brew install oven-sh/bun/bun` on macOS/Linux), or Node.js `>= 18` LTS if preferred.
+
+Run the zero-dependency validator in JSON mode to inspect everything at once (substitute `node` if using Node.js):
 
 ```bash
-node .agents/skills/workspace-setup/scripts/check-env.mjs --json
+bun .agents/skills/workspace-setup/scripts/check-env.mjs --json
 ```
 
 Review the report for:
-- **Node.js** (required, `>= 18`)
+- **JS Runtime** (required — **Bun** recommended, or **Node.js `>= 18`** if already installed)
 - **Git** & **Git LFS** (optional locally; LFS is required before committing finalized `*.3mf` files)
 - **OpenSCAD** (required, **must** support `--backend=Manifold`; `textmetrics()` strongly recommended)
 - **Bambu Studio** (optional — required only for `bambu-sliced` multi-color assembly & slicing)
@@ -61,7 +63,7 @@ Ask the user concisely (do not guess their hardware):
 
 ## Step 4 — Write Local & Workspace Configuration
 
-Use **Node.js** (`fs.writeFileSync(..., 'utf8')`) — never PowerShell `Set-Content -Encoding UTF8`, which adds a UTF-8 BOM that breaks Bambu Studio's JSON parser.
+Use **Bun** or **Node.js** (`fs.writeFileSync(..., 'utf8')`) — never PowerShell `Set-Content -Encoding UTF8`, which adds a UTF-8 BOM that breaks Bambu Studio's JSON parser.
 
 1. **Write `shared/local-config.json` (gitignored):**
    Use [`shared/local-config.example.json`](../../../shared/local-config.example.json) as the schema:
@@ -80,7 +82,7 @@ Use **Node.js** (`fs.writeFileSync(..., 'utf8')`) — never PowerShell `Set-Cont
    ```
 2. **Update root [`AGENTS.md`](../../../AGENTS.md):**
    - Fill in the **Printer & Hardware** section with the user's exact model, build plate, printable volume, nozzle diameter, and multi-color capability.
-   - Update **Local Toolchain** notes for the user's OS.
+   - Update **Local Toolchain** notes for the user's OS and record their active JS runtime (`bun` or `node`).
    - Remove the `<!-- WORKSPACE_SETUP_UNCONFIGURED -->` marker line once done.
 3. **Update `shared/profiles/fine-text.json` & `shared/profiles/structural.json` (if using Bambu Studio):**
    - Verify exact filenames inside `<bambuProfilesRoot>/machine/`, `process/`, and `filament/` (use `availableMachines`, `availableProcesses`, and `availableFilaments` from `check-env.mjs --json`).
@@ -99,7 +101,7 @@ Inspect the `Filament Inventory` entry from `check-env.mjs --json`:
    - **Keep the starter inventory for now** (skip and update later using the [`filament-inventory`](../filament-inventory/SKILL.md) skill).
 2. If any updates are made, run:
    ```bash
-   node .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
+   bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
    ```
    and confirm `Result: PASS`.
 
@@ -107,26 +109,26 @@ Inspect the `Filament Inventory` entry from `check-env.mjs --json`:
 
 ## Step 6 — End-to-End Smoke Test
 
-Run all verification commands against the bundled `swatch/` example (writing `.3mf` outputs into gitignored `tmp/`):
+Run all verification commands against the bundled `swatch/` example (writing `.3mf` outputs into gitignored `tmp/`; substitute `node` for `bun` if using Node.js):
 
 1. **Re-run diagnostics:**
    ```bash
-   node .agents/skills/workspace-setup/scripts/check-env.mjs
+   bun .agents/skills/workspace-setup/scripts/check-env.mjs
    ```
    Confirm `Result: PASS` and zero unexpected warnings.
 2. **Render preview PNGs:**
    ```bash
-   node .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
+   bun .agents/skills/openscad-model-design/scripts/render-views.mjs swatch/filament-swatch.scad swatch/views.json
    ```
    Confirm all 4 PNGs render cleanly (refreshes previews inside `swatch/exports/`).
 3. **Export & verify raw `.3mf` (works for all users):**
    ```bash
-   node shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --out tmp/smoke-swatch.3mf
+   bun shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --out tmp/smoke-swatch.3mf
    ```
    Confirm `verify-3mf.mjs` outputs `Result: PASS`.
 4. **If Bambu Studio is configured, test full CLI assembly & slicing:**
    ```bash
-   node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black --out tmp/smoke-swatch-sliced.3mf
+   bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black --out tmp/smoke-swatch-sliced.3mf
    ```
    Confirm slice summary prints time/colors and `verify-3mf.mjs` outputs `Result: PASS`.
 5. **Clean up:** Delete `tmp/smoke-swatch*.3mf` (or the `tmp/` folder) once verified.

@@ -13,6 +13,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { REPO_ROOT, resolveToolchain } from "./env.mjs";
 
+const RUNTIME = process.versions.bun ? "bun" : "node";
 const TOOLCHAIN = resolveToolchain();
 const VERIFY_SCRIPT = path.join(
   REPO_ROOT,
@@ -120,7 +121,7 @@ const NEVER_EXPAND_KEYS = new Set([
 ]);
 
 // -----------------------------------------------------------------------------
-// CRC-32 & Minimal Pure-Node ZIP Reader / Writer (standard + ZIP64 read)
+// CRC-32 & Minimal Zero-Dependency ZIP Reader / Writer (standard + ZIP64 read)
 // -----------------------------------------------------------------------------
 const CRC_TABLE = new Uint32Array(256);
 for (let i = 0; i < 256; i++) {
@@ -298,7 +299,7 @@ function writeZip(entriesMap) {
 // -----------------------------------------------------------------------------
 function usage() {
   console.log(
-    "Usage: node shared/scripts/build-3mf.mjs <build.json> [--preset <name>] [--out <path>] [--set key=value ...] [--list] [--skip-verify] [--keep-tmp]"
+    `Usage: ${RUNTIME} shared/scripts/build-3mf.mjs <build.json> [--preset <name>] [--out <path>] [--set key=value ...] [--list] [--skip-verify] [--keep-tmp]`
   );
 }
 
@@ -369,7 +370,7 @@ function requireOpenScad() {
   if (!TOOLCHAIN.openscadBin || !fs.existsSync(TOOLCHAIN.openscadBin)) {
     throw new Error(
       `OpenSCAD executable not found (checked: ${TOOLCHAIN.openscadBin || "auto-detect"}).\n` +
-        `Run "node .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.`
+        `Run "${RUNTIME} .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.`
     );
   }
   return TOOLCHAIN.openscadBin;
@@ -379,7 +380,7 @@ function requireBambuStudio() {
   if (!TOOLCHAIN.bambuStudioBin || !fs.existsSync(TOOLCHAIN.bambuStudioBin)) {
     throw new Error(
       `Bambu Studio executable not found (checked: ${TOOLCHAIN.bambuStudioBin || "auto-detect"}).\n` +
-        `Run "node .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.\n` +
+        `Run "${RUNTIME} .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.\n` +
         `Tip: Use an "openscad-3mf" preset (e.g. --preset openscad-raw) if you don't use Bambu Studio.`
     );
   }
@@ -585,7 +586,7 @@ function copySystemProfile(profilesRoot, category, profileId, dstPath) {
     throw new Error(
       `Bambu Studio ${category} profile not found: "${profileId}.json"\n` +
         `  Expected at: ${srcPath}\n` +
-        `  Run "node .agents/skills/workspace-setup/scripts/check-env.mjs" to list available profiles.`
+        `  Run "${RUNTIME} .agents/skills/workspace-setup/scripts/check-env.mjs" to list available profiles.`
     );
   }
   fs.copyFileSync(srcPath, dstPath);

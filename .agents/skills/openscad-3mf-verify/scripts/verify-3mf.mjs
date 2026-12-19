@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// Pure Node.js .3mf mesh topology & color verifier (zero external dependencies).
+// Zero-dependency JS (Bun or Node.js >= 18) .3mf mesh topology & color verifier.
 // Parses ZIP EOCD + Central Directory (store=0, deflate=8), extracts
 // 3D/3dmodel.model and 3D/Objects/*.model, checks watertightness per mesh object.
 
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+
+const RUNTIME = process.versions.bun ? "bun" : "node";
 
 function readZipEntries(buf) {
   // Locate End of Central Directory (0x06054b50) searching backwards
@@ -231,7 +233,7 @@ function parseModelFile(fileName, xml) {
 function main() {
   const target = process.argv[2];
   if (!target) {
-    console.error("Usage: node verify-3mf.mjs <path-to.3mf>");
+    console.error(`Usage: ${RUNTIME} verify-3mf.mjs <path-to.3mf>`);
     process.exit(2);
   }
 

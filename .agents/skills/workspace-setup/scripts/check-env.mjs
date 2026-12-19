@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pure Node.js local environment & workspace configuration validator.
+// Zero-dependency JS (Bun or Node.js >= 18) local environment & workspace configuration validator.
 // Zero external dependencies. Supports human-readable output and --json.
 
 import { spawnSync } from "node:child_process";
@@ -21,18 +21,49 @@ function runCmd(cmd, args) {
   };
 }
 
-function checkNode() {
+function checkRuntime() {
+  if (process.versions.bun) {
+    const version = process.versions.bun;
+    const major = Number(version.split(".")[0]);
+    if (major >= 1) {
+      return {
+        name: "JS Runtime",
+        runtime: "bun",
+        required: true,
+        status: "PASS",
+        version,
+        detail: `Bun v${version} (Node.js >= 18 also supported)`,
+      };
+    }
+    return {
+      name: "JS Runtime",
+      runtime: "bun",
+      required: true,
+      status: "FAIL",
+      version,
+      detail: `Bun v${version} is too old. Install Bun 1.0+ or Node.js 18+.`,
+    };
+  }
+
   const version = process.versions.node;
   const major = Number(version.split(".")[0]);
   if (major >= 18) {
-    return { name: "Node.js", required: true, status: "PASS", version, detail: `v${version} (>= 18 required)` };
+    return {
+      name: "JS Runtime",
+      runtime: "node",
+      required: true,
+      status: "PASS",
+      version,
+      detail: `Node.js v${version} (>= 18 required; Bun also supported)`,
+    };
   }
   return {
-    name: "Node.js",
+    name: "JS Runtime",
+    runtime: "node",
     required: true,
     status: "FAIL",
     version,
-    detail: `v${version} is too old. Install Node.js 18 or newer (LTS recommended).`,
+    detail: `Node.js v${version} is too old. Install Bun (recommended) or Node.js 18+.`,
   };
 }
 
@@ -392,7 +423,7 @@ function checkFilaments() {
 
 function main() {
   const toolchain = resolveToolchain();
-  const nodeCheck = checkNode();
+  const runtimeCheck = checkRuntime();
   const gitCheck = checkGit();
   const lfsCheck = checkGitLfs();
   const openscadCheck = checkOpenScad(toolchain);
@@ -400,12 +431,13 @@ function main() {
   const configCheck = checkWorkspaceConfig(toolchain, bambuCheck);
   const filamentsCheck = checkFilaments();
 
-  const checks = [nodeCheck, gitCheck, lfsCheck, openscadCheck, bambuCheck, configCheck, filamentsCheck];
+  const checks = [runtimeCheck, gitCheck, lfsCheck, openscadCheck, bambuCheck, configCheck, filamentsCheck];
   const hasRequiredFailure = checks.some((c) => c.required && c.status === "FAIL");
 
   const report = {
     platform: process.platform,
     arch: process.arch,
+    runtime: runtimeCheck.runtime,
     repoRoot: REPO_ROOT,
     ok: !hasRequiredFailure,
     checks,

@@ -3,7 +3,7 @@
 
 Shared hardware specs, toolchain details, filament inventory pointers, and design preferences for all projects in this repository. Keep project-specific geometry invariants inside each project's own `AGENTS.md`, and repeatable multi-step runbooks inside `.agents/skills/`.
 
-> **First-Time Setup:** If the `WORKSPACE_SETUP_UNCONFIGURED` marker above is still present, run the [`workspace-setup`](.agents/skills/workspace-setup/SKILL.md) skill first (or execute `node .agents/skills/workspace-setup/scripts/check-env.mjs`) to verify OpenSCAD, optionally locate Bambu Studio, record your machine-local paths in gitignored `shared/local-config.json`, and fill in your printer specs below.
+> **First-Time Setup:** If the `WORKSPACE_SETUP_UNCONFIGURED` marker above is still present, run the [`workspace-setup`](.agents/skills/workspace-setup/SKILL.md) skill first (or execute `bun .agents/skills/workspace-setup/scripts/check-env.mjs` / `node ...`) to verify OpenSCAD, optionally locate Bambu Studio, record your machine-local paths in gitignored `shared/local-config.json`, and fill in your printer specs below.
 
 ## Printer & Hardware
 - **Printer:** `<!-- Configure via workspace-setup skill (default profile targets Bambu Lab A1) -->`
@@ -28,8 +28,9 @@ Shared hardware specs, toolchain details, filament inventory pointers, and desig
   - Prefer UTF-8 JSON preset files (`-p presets.json -P <preset_name>`) over `-D` string flags (PowerShell strips inner quotes inside `-D`).
 - **Bambu Studio (Optional — needed only for `bambu-sliced` mode):**
   - Required only when automating multi-color `.3mf` assembly, profile patching, and CLI slicing. OpenSCAD-only `openscad-3mf` mode works with any slicer.
-- **Scripting:** Use **Node.js `>= 18` (`node`)** for zero-dependency build, rendering, verification, and setup scripts.
-  - On Windows, never write JSON for Bambu Studio with PowerShell `Set-Content -Encoding UTF8` (adds a UTF-8 BOM that breaks parsing); use Node.js `fs.writeFileSync(..., 'utf8')`.
+- **Scripting:** Prefer **Bun (`bun`)** (or **Node.js `>= 18` (`node`)** if already installed) for zero-dependency build, rendering, verification, and setup scripts.
+  - Keep all scripts as standard ESM (`.mjs`) using only `node:*` built-ins (no Bun-only APIs like `Bun.file` or `Bun.$`) so they run identically under both Bun and Node.js.
+  - On Windows, never write JSON for Bambu Studio with PowerShell `Set-Content -Encoding UTF8` (adds a UTF-8 BOM that breaks parsing); use `fs.writeFileSync(..., 'utf8')` via Bun or Node.js.
 
 ## Design & Print Preferences
 - **Units & language:** Metric (`mm`); support UTF-8 / German umlauts (`ä ö ü ß`) in text models.

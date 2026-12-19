@@ -16,20 +16,22 @@ Manage your owned filament spools cleanly using the zero-dependency helper [`scr
 ## 1. Golden Rules
 
 - **`shared/my-filaments.json` = owned spools only.** Never merge it with or overwrite the read-only brand color catalogs in `shared/catalogs/*.json`.
-- **Always mutate via `manage-filaments.mjs`** (or Node.js UTF-8 without BOM) so sorting, `total_spools`, uppercase `#RRGGBB` hex codes, and `updated` stay consistent. Never use PowerShell `Set-Content -Encoding UTF8`.
+- **Always mutate via `manage-filaments.mjs`** (or Bun / Node.js UTF-8 without BOM) so sorting, `total_spools`, uppercase `#RRGGBB` hex codes, and `updated` stay consistent. Never use PowerShell `Set-Content -Encoding UTF8`.
 - **Always run `validate` after making changes.**
 
 ---
 
 ## 2. Inspect & Validate Current Inventory
 
+*Examples use `bun`; substitute `node` if your workspace uses Node.js `>= 18`.*
+
 ```bash
 # Pretty-printed table of owned spools (supports --brand, --material, --json)
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs list
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs list --material PLA
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs list
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs list --material PLA
 
 # Schema, total_spools, duplicate, hex, and starter-default check
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
 ```
 
 ---
@@ -39,12 +41,12 @@ node .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
 ### A. From chat (e.g., *"Add Bambu PLA Matte Charcoal"*)
 1. Search read-only brand color catalogs first to auto-fill exact names, codes, and hex values:
    ```bash
-   node .agents/skills/filament-inventory/scripts/manage-filaments.mjs lookup "Charcoal"
+   bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs lookup "Charcoal"
    ```
 2. If not found in `shared/catalogs/*.json`, look up or ask the user for the exact `#RRGGBB` hex code (and optional `color_code` / `td`).
 3. Add the spool (pass `--replace-starter` on the first real import if replacing the placeholder starter inventory):
    ```bash
-   node .agents/skills/filament-inventory/scripts/manage-filaments.mjs add \
+   bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs add \
      --brand "Bambu Lab" --material PLA --type Basic --color "Black" \
      --hex "#000000" --color-code "10101" --td 0.6 --spools 1 --remaining-g 1000 \
      --replace-starter
@@ -69,21 +71,21 @@ node .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
 
 ```bash
 # Subtract filament weight reported by build-3mf.mjs slice summary (clamped >= 0)
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs update \
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs update \
   --brand "Bambu Lab" --color "Black" --consume 42.5
 
 # Set exact remaining weight, spool count, or TD measurement (use --index <n> if ambiguous)
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs update \
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs update \
   --index 1 --remaining-g 650 --td 0.6
 
 # Remove a finished spool (or set --remaining-g 0 if keeping history)
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs remove \
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs remove \
   --brand "Bambu Lab" --color "Black" --material PLA --type Basic
 ```
 
 Finish every batch of updates with:
 ```bash
-node .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
+bun .agents/skills/filament-inventory/scripts/manage-filaments.mjs validate
 ```
 
 ---

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Pure Node.js multi-view OpenSCAD PNG renderer (zero external deps).
+// Zero-dependency JS (Bun or Node.js >= 18) multi-view OpenSCAD PNG renderer.
 // Uses UTF-8 JSON preset files (-p / -P) to avoid shell/PowerShell quoting issues.
 //
 // Usage:
-//   node .agents/skills/openscad-model-design/scripts/render-views.mjs <model.scad> <views.json>
+//   bun .agents/skills/openscad-model-design/scripts/render-views.mjs <model.scad> <views.json>  (or node)
 //
 // views.json schema (array of view objects, or { "views": [...] }):
 // [
@@ -26,6 +26,7 @@ import os from "node:os";
 import path from "node:path";
 import { resolveToolchain } from "../../../../shared/scripts/env.mjs";
 
+const RUNTIME = process.versions.bun ? "bun" : "node";
 const { openscadBin } = resolveToolchain();
 
 function toScadPresetValue(v) {
@@ -38,14 +39,14 @@ function toScadPresetValue(v) {
 function main() {
   const [scadArg, viewsArg] = process.argv.slice(2);
   if (!scadArg || !viewsArg) {
-    console.error("Usage: node render-views.mjs <model.scad> <views.json>");
+    console.error(`Usage: ${RUNTIME} render-views.mjs <model.scad> <views.json>`);
     process.exit(2);
   }
 
   if (!openscadBin || !fs.existsSync(openscadBin)) {
     throw new Error(
       `OpenSCAD executable not found (checked: ${openscadBin || "auto-detect"}).\n` +
-        `Run "node .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.`
+        `Run "${RUNTIME} .agents/skills/workspace-setup/scripts/check-env.mjs" or configure shared/local-config.json.`
     );
   }
 

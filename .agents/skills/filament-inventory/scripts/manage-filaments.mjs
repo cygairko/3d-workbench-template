@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-// Pure Node.js CLI for inspecting, validating, looking up, and maintaining
+// Zero-dependency JS (Bun or Node.js >= 18) CLI for inspecting, validating, looking up, and maintaining
 // shared/my-filaments.json (zero external dependencies).
 
 import fs from "node:fs";
 import path from "node:path";
 import { REPO_ROOT } from "../../../../shared/scripts/env.mjs";
 
+const RUNTIME = process.versions.bun ? "bun" : "node";
 const INVENTORY_PATH = path.join(REPO_ROOT, "shared", "my-filaments.json");
 const CATALOGS_DIR = path.join(REPO_ROOT, "shared", "catalogs");
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
 
 function usage() {
-  console.log(`Usage: node .agents/skills/filament-inventory/scripts/manage-filaments.mjs <command> [options]
+  console.log(`Usage: ${RUNTIME} .agents/skills/filament-inventory/scripts/manage-filaments.mjs <command> [options]
 
 Commands:
   validate [--json]

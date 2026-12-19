@@ -65,7 +65,7 @@ Design for printability **before** writing CSG:
 Never export final `.3mf` files sight unseen. Render multi-angle previews and cutaways using the bundled helper:
 
 ```bash
-node .agents/skills/openscad-model-design/scripts/render-views.mjs <project>/<model>.scad <views.json>
+bun .agents/skills/openscad-model-design/scripts/render-views.mjs <project>/<model>.scad <views.json>
 ```
 
 Required views to generate and visually inspect:
@@ -85,7 +85,7 @@ Fix any visual, orientation, clearance, or overhang defect in the `.scad` and re
    - For embedded hardware pauses, declare `pause_layers: [{ "z": <layer_z>, "extra": "Insert magnets" }]` in the manifest/preset.
 2. Run:
    ```bash
-   node shared/scripts/build-3mf.mjs <project>/build.json
+   bun shared/scripts/build-3mf.mjs <project>/build.json
    ```
    (Run once per preset when shipping multiple variants.)
 3. Confirm all checks pass:
@@ -112,6 +112,6 @@ Every stress-test export must exit `0` and pass topology verification.
 1. Save clean release renders (e.g., `cover-*.png`, `open-*.png`, `section-*.png`) in `<project>/exports/` and embed key renders as `aux_pictures` in `build.json` (rebuild `.3mf` after updating renders).
 2. Create:
    - `<project>/AGENTS.md` — concise geometry invariants, Z datums, clearances, and pause invariants.
-   - `<project>/README.md` — overview + 1-line `node shared/scripts/build-3mf.mjs` rebuild commands.
+   - `<project>/README.md` — overview + 1-line `bun shared/scripts/build-3mf.mjs` (or `node`) rebuild commands.
    - `<project>/exports/DESCRIPTION.md` — MakerWorld-ready listing, included files table (`File | Qty | Size | Notes`), print settings, step-by-step print-pause/assembly guide (polarity rules if magnetic), parameter reference table, and font/remix attribution.
 3. Update root [`AGENTS.md`](../../../AGENTS.md) Workspace Map to register the new project folder and ensure `.gitignore` / Git LFS policies are respected (no committed `.stl`, no stray `.3mf` outside `exports/`).

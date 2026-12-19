@@ -23,7 +23,7 @@ Before uploading a `.scad` file to MakerWorld's Parametric Model Maker:
 
 ## 2. Export & Visual Verification
 1. Export default `.3mf` files (all printable parts; no `.stl` needed) with OpenSCAD `--backend=Manifold` (see the `openscad-3mf-verify` skill) into `<project>/exports/` (or `<project>/exports/<variant>/`). Do **not** create separate `makerworld/` folders — tracked `.3mf` files in `exports/` go straight to Git LFS.
-2. Run `node .agents/skills/openscad-3mf-verify/scripts/verify-3mf.mjs <file.3mf>` on every exported `.3mf` and require `PASS` (`0` boundary, `0` non-manifold, `0` duplicate/reversed edges).
+2. Run `bun .agents/skills/openscad-3mf-verify/scripts/verify-3mf.mjs <file.3mf>` (or `node ...`) on every exported `.3mf` and require `PASS` (`0` boundary, `0` non-manifold, `0` duplicate/reversed edges).
 3. Render and visually inspect preview PNGs (full overview + close-ups of any thin features, bevel accents, or text).
 4. Verify all printable modules fit your configured printer's build plate (see root [`AGENTS.md`](../../../AGENTS.md)).
 5. Always accompany every `exports/` release folder with a **`DESCRIPTION.md`** (listing, print settings, and profile link to `shared/profiles/`).

@@ -22,13 +22,13 @@ A crisp, clean-room parametric filament swatch shaped like a miniature 3D-printe
 
 ## B) Exports & Included Preview Assets (`swatch/exports/`)
 
-> **Note:** Pre-built `.3mf` binaries are intentionally excluded from this template repository so GitHub's *"Use this template"* feature never leaves broken Git LFS pointers. Generate them locally with:
+> **Note:** Pre-built `.3mf` binaries are intentionally excluded from this template repository so GitHub's *"Use this template"* feature never leaves broken Git LFS pointers. Generate them locally with (substitute `node` if using Node.js `>= 18`):
 > ```bash
 > # Raw watertight multi-color .3mf via OpenSCAD only (default preset)
-> node shared/scripts/build-3mf.mjs swatch/build.json
+> bun shared/scripts/build-3mf.mjs swatch/build.json
 >
 > # Sliced 2-color .3mf via Bambu Studio CLI
-> node shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black
+> bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black
 > ```
 
 | File | Qty to Print | Size (W × H × T) | Notes |
