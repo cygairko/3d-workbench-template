@@ -27,8 +27,6 @@ line_2 = "Black";
 line_3 = "#000000";
 
 /* [Typography] */
-// Font family and style (Barlow TTFs bundled in ../shared/fonts/)
-text_font = "Barlow Semi Condensed:style=SemiBold"; // [Barlow Semi Condensed:style=SemiBold, Barlow Semi Condensed:style=Bold, Barlow Condensed:style=SemiBold, Barlow Condensed:style=Bold]
 // Horizontal text alignment in bottom window
 text_align = "left"; // [left, center]
 // Target font size for Line 1 (mm, auto-shrinks to fit)
@@ -47,8 +45,6 @@ custom_logo_svg = "";
 custom_logo_scale = 1.0; // [0.05:0.05:5.0]
 // Transparency step thicknesses (mm, multiples of 0.20 mm)
 transparency_steps = [1.0, 0.8, 0.6, 0.4];
-// Reverse transparency strip order (false = as listed, true = reversed)
-reverse_transparency = false;
 
 /* [Card Dimensions] */
 // Main body width (mm)
@@ -66,17 +62,18 @@ rim_w = 2.0; // [1.4:0.2:3.0]
 // Horizontal divider bar height between top and bottom windows (mm)
 divider_h = 1.6; // [1.2:0.2:2.4]
 
-/* [Preview & Export] */
+/* [Export] */
 // Export mode or cross-section view
 part_to_export = "all"; // [all, base, accent, merged, section_x, section_y]
-// Preview color for card base (slate gray keeps steps legible; #000000 used in build.json)
-base_color = "#424852";
-// Preview color for embossed logo & text
-accent_color = "#F5F5F5";
 
 /* [Hidden] */
 $fn = 64;
 eps = 0.08;
+base_color = "#424852";
+accent_color = "#F5F5F5";
+
+// Default font (bundled Barlow Semi Condensed SemiBold in ../shared/fonts/, SIL OFL 1.1)
+text_font = "Barlow Semi Condensed:style=SemiBold";
 
 // Bundled static Barlow fonts (SIL OFL 1.1) — placed after /* [Hidden] */
 use <../shared/fonts/BarlowSemiCondensed-SemiBold.ttf>
@@ -146,9 +143,7 @@ strip_h      = top_win_h;
 strip_y_top  = top_win_top;
 
 n_steps      = len(transparency_steps);
-eff_steps    = reverse_transparency
-    ? [for (i = [n_steps - 1 : -1 : 0]) transparency_steps[i]]
-    : transparency_steps;
+eff_steps    = transparency_steps;
 step_w       = n_steps > 0 ? strip_w / n_steps : 0;
 
 // Text window layout

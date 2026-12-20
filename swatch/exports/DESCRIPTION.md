@@ -13,7 +13,7 @@ A crisp, clean-room parametric filament swatch shaped like a miniature 3D-printe
 ### Highlights
 - **Exact miniature build-plate silhouette:** `40.0 × 40.0 mm` rounded body (`r = 2.5 mm`) with a strictly centered `+2.8 mm` top hanger tab (pill slot) and a right-aligned ~62% `+2.8 mm` bottom handle tab (two horizontal slots split by an angled strut) — **`40.0 × 45.6 × 2.0 mm` total**.
 - **Exact `0.20 mm` layer-multiple Z-stackup:** Flat print bed at `Z = 0.0`, recessed floor at `1.6 mm` (`8` layers), outer frame/divider/tabs and embossed logo/text `+0.4 mm` flush at `2.0 mm` (`10` layers).
-- **4-step transparency window:** Single-polygon cutaway step gauge running flush to the top, bottom, and right rims (`24.2 × 11.4 mm`, `4 × 6.05 mm/step` with logo; `36.0 × 11.4 mm`, `4 × 9.0 mm/step` when `logo = "none"`) in exact solid thicknesses **`[1.0, 0.8, 0.6, 0.4] mm`** (`5 / 4 / 3 / 2` layers @ `0.20 mm`), reversible (`thick → thin` or `thin → thick`).
+- **4-step transparency window:** Single-polygon cutaway step gauge running flush to the top, bottom, and right rims (`24.2 × 11.4 mm`, `4 × 6.05 mm/step` with logo; `36.0 × 11.4 mm`, `4 × 9.0 mm/step` when `logo = "none"`) in exact solid thicknesses **`[1.0, 0.8, 0.6, 0.4] mm`** (`5 / 4 / 3 / 2` layers @ `0.20 mm`), configurable in any order via `transparency_steps`.
 - **Clean-room built-in icons + custom SVG option:** Choose `"spool"`, `"nozzle"`, `"cube"`, or `"none"`, or pass your own local SVG via `custom_logo_svg` without needing trademarked assets in the file.
 - **Smart 3-line Barlow typography:** Bundled **Barlow Semi Condensed SemiBold** tuned for a `0.4 mm` nozzle, full UTF-8 / German umlaut (`ä ö ü ß`) support, manual `|` line breaks, automatic vertical re-centering when lines are left empty, and `textmetrics()` auto-fit with a safe `undef` fallback.
 - **Minimal AMS filament waste:** Layers `0–7` print base filament only; only the top `2` layers (`8–9`) switch to the accent filament.
@@ -67,20 +67,17 @@ Presets extend [`shared/profiles/fine-text.json`](../../shared/profiles/fine-tex
 | Label Text | `line_1` | `"PLA Basic"` | Material + type (`\|` for manual line breaks) |
 | Label Text | `line_2` | `"Black"` | Color name (leave empty to omit & re-center) |
 | Label Text | `line_3` | `"#000000"` | Hex code or extra note (leave empty to omit & re-center) |
-| Typography | `text_font` | `"Barlow Semi Condensed:style=SemiBold"` | 4 bundled Barlow Condensed / Semi Condensed styles |
 | Typography | `text_align` | `"left"` | `"left"` (aligned with logo) or `"center"` |
 | Typography | `line1_size` / `line2_size` / `line3_size` | `5.0` / `4.6` / `4.2` | Target size in `mm` (auto-shrinks to fit window) |
 | Logo & Transparency | `logo` | `"spool"` | `"spool"`, `"nozzle"`, `"cube"`, or `"none"` (expands strip full width) |
 | Logo & Transparency | `custom_logo_svg` | `""` | Optional local SVG path (overrides built-in icon when `logo != "none"`) |
 | Logo & Transparency | `custom_logo_scale` | `1.0` | `[0.05:0.05:5.0]` scale factor for custom SVG |
 | Logo & Transparency | `transparency_steps` | `[1.0, 0.8, 0.6, 0.4]` | Step thicknesses in `mm` (`0.20 mm` multiples) |
-| Logo & Transparency | `reverse_transparency` | `false` | `true` reverses strip order (`thin → thick`) |
 | Card Dimensions | `card_w` / `card_h` | `40.0` / `40.0` | `[36.0:1.0:60.0]` main body (tabs add `+5.6 mm` total height) |
 | Card Dimensions | `corner_r` | `2.5` | `[1.0:0.5:5.0]` main body outer corner radius |
 | Card Dimensions | `card_t` / `floor_t` | `2.0` / `1.6` | Total thickness & recessed floor height (`mm`) |
 | Card Dimensions | `rim_w` / `divider_h` | `2.0` / `1.6` | Outer rim width & window divider bar height (`mm`) |
-| Preview & Export | `part_to_export` | `"all"` | `"all"`, `"base"`, `"accent"`, `"merged"`, `"section_x"`, `"section_y"` |
-| Preview & Export | `base_color` / `accent_color` | `"#424852"` / `"#F5F5F5"` | Preview colors (overridden to `#000000`/`#FFFFFF` in `build.json`) |
+| Export | `part_to_export` | `"all"` | `"all"`, `"base"`, `"accent"`, `"merged"`, `"section_x"`, `"section_y"` |
 
 > **MakerWorld PMM Note:** When uploading `filament-swatch.scad` to MakerWorld's Parametric Model Maker, either bundle the referenced `Barlow*.ttf` files alongside the `.scad` (and flatten the `use <...>` paths) or remove the relative `use <...>` lines. The built-in `textmetrics()` fallback keeps layout and sizing intact even where `textmetrics()` is unavailable.
 

@@ -18,8 +18,8 @@ bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-black
 # Sunflower Yellow preset (local output, gitignored outside exports/)
 bun shared/scripts/build-3mf.mjs swatch/build.json --preset pla-basic-sunflower
 
-# Custom label / icon / reversed transparency strip (local output)
-bun shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --set line_1="PETG Matte" --set line_2="Misty Blue" --set line_3="#688197" --set logo="nozzle" --set reverse_transparency=true --out tmp/custom-swatch.3mf
+# Custom label / icon (local output)
+bun shared/scripts/build-3mf.mjs swatch/build.json --preset openscad-raw --set line_1="PETG Matte" --set line_2="Misty Blue" --set line_3="#688197" --set logo="nozzle" --out tmp/custom-swatch.3mf
 
 # List all presets
 bun shared/scripts/build-3mf.mjs swatch/build.json --list

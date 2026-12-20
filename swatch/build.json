@@ -2,6 +2,9 @@
   "mode": "bambu-sliced",
   "scad": "filament-swatch.scad",
   "extends": "../shared/profiles/fine-text.json",
+  "process_overrides": {
+    "wipe_tower_no_sparse_layers": "1"
+  },
   "parts": [
     { "name": "Swatch_Base", "params": { "part_to_export": "base" } },
     { "name": "Swatch_Accent", "params": { "part_to_export": "accent" } }
